@@ -23,7 +23,7 @@
     # after LuaSnip, without that dependency.
     snippets.luasnip = {
       enable = true;
-      providers = [ ];
+      providers = [ "friendly-snippets" ];
       # Most LaTeX snippets (math, environments) are autosnippets.
       setupOpts.enable_autosnippets = true;
     };
