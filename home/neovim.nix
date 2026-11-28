@@ -316,8 +316,10 @@ in
           lsp.servers = [ "nixd" ];
           format.type = [ "nixfmt" ];
         };
+        python.enable = true;
         rust.enable = true;
         sql.enable = true;
+        toml.enable = true;
         svelte.enable = true;
         typescript.enable = true;
         xml.enable = true;
