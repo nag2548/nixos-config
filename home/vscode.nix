@@ -13,6 +13,10 @@
           ms-python.vscode-pylance
           ms-python.debugpy
           charliermarsh.ruff
+          ms-python.pylint
+          ms-python.vscode-python-envs
+          tamasfe.even-better-toml
+          mkhl.direnv
           redhat.java
           vscjava.vscode-java-debug
           vscjava.vscode-java-test
