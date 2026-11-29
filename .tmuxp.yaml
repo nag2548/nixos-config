@@ -8,7 +8,7 @@ windows:
     focus: true
     panes:
       - shell_command:
-          - nvim
+          - vi
       - shell_command: []
       - shell_command:
           - claude
