@@ -10,6 +10,14 @@
           jnoortheen.nix-ide
           christian-kohler.path-intellisense
           ms-python.python
+          ms-python.vscode-pylance
+          ms-python.debugpy
+          charliermarsh.ruff
+          redhat.java
+          vscjava.vscode-java-debug
+          vscjava.vscode-java-test
+          vscjava.vscode-maven
+          vscjava.vscode-java-dependency
         ])
         ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
           {
@@ -26,7 +34,8 @@
       userSettings = {
         "editor.formatOnSave" = true;
         "diffEditor.ignoreTrimWhitespace" = false;
-        "files.autoSave" = "afterDelay";
+        "files.autoSave" = "off";
+        "[python]"."editor.defaultFormatter" = "charliermarsh.ruff";
       };
 
       keybindings = [
