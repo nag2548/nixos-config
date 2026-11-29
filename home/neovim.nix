@@ -316,7 +316,13 @@ in
           lsp.servers = [ "nixd" ];
           format.type = [ "nixfmt" ];
         };
-        python.enable = true;
+        python = {
+          enable = true;
+          format.type = [
+            "ruff-fix"
+            "ruff"
+          ];
+        };
         rust.enable = true;
         sql.enable = true;
         toml.enable = true;
