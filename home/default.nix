@@ -20,6 +20,7 @@
     ./vicinae.nix
     ./desktop
     ./desktop/${session}.nix
+    ./gaming.nix
   ];
 
   home.username = username;
