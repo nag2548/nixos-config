@@ -296,7 +296,11 @@ in
         enableDAP = true;
 
         css.enable = true;
-        docker.enable = true;
+        docker = {
+          enable = true;
+          # hadolint is broken in nixpkgs (spdx needs Cabal-syntax <3.17)
+          extraDiagnostics.types = [ ];
+        };
         html.enable = true;
         java = {
           enable = true;
