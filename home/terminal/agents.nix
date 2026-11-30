@@ -136,6 +136,11 @@ in
       skills = grillSkills;
       mutableSettings = true;
       settings = {
+        # no Co-Authored-By / "Generated with" lines in commits and PRs
+        attribution = {
+          commit = "";
+          pr = "";
+        };
         statusLine = {
           type = "command";
           command = lib.getExe claudeStatusline;
