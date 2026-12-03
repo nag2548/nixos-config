@@ -39,6 +39,7 @@
         "editor.formatOnSave" = true;
         "diffEditor.ignoreTrimWhitespace" = false;
         "files.autoSave" = "off";
+        "git.allowForcePush" = true;
         "[python]"."editor.defaultFormatter" = "charliermarsh.ruff";
       };
 
