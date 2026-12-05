@@ -28,17 +28,17 @@
       bar.default = {
         background_opacity = 0.60;
         capsule = true;
-        capsule_padding = 4.0;
-        capsule_radius = 8;
-        capsule_opacity = 0.70;
-        margin_ends = 12;
+        capsule_padding = 6.0;
+        capsule_radius = 10;
+        capsule_opacity = 0.55;
+        margin_ends = 16;
         concave_edge_corners = false;
         shadow = false;
         start = [
           "workspaces"
           "media"
         ];
-        center = [ "group:g1" ];
+        center = [ "clock" ];
         end = [
           "tray"
           "notifications"
@@ -47,22 +47,6 @@
           "volume"
           "battery"
           "session"
-        ];
-        capsule_group = [
-          {
-            id = "g1";
-            accordion = false;
-            accordion_direction = "end";
-            enabled = true;
-            fill = "surface_variant";
-            members = [
-              "date"
-              "clock"
-            ];
-            opacity = 0.70;
-            padding = 4.0;
-            widget_spacing = 12;
-          }
         ];
       };
       location = {
@@ -78,7 +62,7 @@
         network = {
           show_label = false;
         };
-        date.format = "{:%a %-d %b %Y}";
+        clock.format = "{:%a %-d %b  %H:%M}";
         workspaces = {
           active_pill_size = 1.5;
           capsule = false;
