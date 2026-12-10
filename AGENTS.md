@@ -99,9 +99,9 @@ clients.
   windows and blur are umbriel-only.
 - Umbriel merges `[keybinds]` over a **compiled-in** default set, not the
   packaged `config.toml`. A user chord replaces only that chord's default.
-- Umbriel 0.1.0 takes action args **space-separated**
+- Umbriel (1.0.0) takes action args **space-separated**
   (`"Mod+Return" = "spawn kitty"`, `"Mod+1" = "workspace-switch 1"`); the colon
-  form belongs to newer builds and is rejected.
+  form (`spawn:kitty`) is rejected as an unknown action.
 - Wheel chords are `WheelUp/Down/Left/Right` (not niri's `WheelScroll*`).
 - `window-modify-{width,height}-*` take a **fraction** (-0.9..0.9), not a
   percentage: niri `-10%` → `window-modify-width-left -0.1`.
