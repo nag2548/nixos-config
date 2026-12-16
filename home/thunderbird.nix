@@ -37,13 +37,13 @@
   };
 
   accounts.email.accounts = {
-    "nadine@grabmair.me" = {
+    "nadine@grabmair.de" = {
       primary = true;
       thunderbird.enable = true;
       realName = "Nadine Grabmair";
-      address = "nadine@grabmair.me";
-      userName = "nadine@grabmair.me";
-      aliases = [ "login@grabmair.me" ];
+      address = "nadine@grabmair.de";
+      userName = "nadine@grabmair.de";
+      aliases = [ "login@grabmair.de" ];
       imap = {
         host = "127.0.0.1";
         port = 1143;
