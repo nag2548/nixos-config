@@ -1,0 +1,15 @@
+// nvim left 65% (top 78%, terminal below), agent right 35%; lazygit tab.
+layout {
+    tab name="dev" focus=true {
+        pane split_direction="vertical" {
+            pane size="65%" split_direction="horizontal" {
+                pane size="78%" command="vi" focus=true
+                pane
+            }
+            pane size="35%" command="claude"
+        }
+    }
+    tab name="git" {
+        pane command="lazygit"
+    }
+}

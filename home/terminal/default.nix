@@ -3,7 +3,7 @@
     ./agents.nix
   ];
 
-  # Per-repo tmux sessions: `td` loads the repo's .tmuxp.yaml.
+  # Per-repo sessions: `td` starts a zellij session from the repo's .zellij.kdl.
   home.packages = [ pkgs.tmuxp ];
 
   # Zellij side of Ctrl+hjkl navigation shared with nvim (smart-splits.nvim).
@@ -22,7 +22,7 @@
 
       shellAliases = {
         rebuild = "nh os switch";
-        td = "tmuxp load -y .";
+        td = "zellij -s \"$(basename \"$PWD\")\" -n .zellij.kdl";
       };
 
       history = {
