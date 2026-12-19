@@ -3,15 +3,15 @@ let
   caveman = pkgs.fetchFromGitHub {
     owner = "JuliusBrussee";
     repo = "caveman";
-    rev = "b4ee71d557d96e3cbc14f88fa6e953a1362865f5";
-    hash = "sha256-HcNc+iyIL/K4JOBBsJAS2eh0vcpW3CwL5CQMqY0LMh0=";
+    rev = "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97";
+    hash = "sha256-Hra/NLY0SHebQ/UtflCmbmQ2+jGlYnNFcRpi0lqNTpE=";
   };
 
   mattpocockSkills = pkgs.fetchFromGitHub {
     owner = "mattpocock";
     repo = "skills";
-    rev = "5863806dd4e15c63174bee4e7515a4256792ecfa";
-    hash = "sha256-AYSRCvBL8TDDdW3rgKu2T7gl4YYDoDId0jYbabEFyfs=";
+    rev = "6634aff3416b6cd9cc6ac825ab68349096ff35eb";
+    hash = "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=";
   };
 
   # `grill-me` and `grill-with-docs` only call other skills, so those come along.

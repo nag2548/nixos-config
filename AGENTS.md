@@ -126,11 +126,6 @@ clients.
   `pkgs.vicinae`.
 - `home/neovim.nix` (nvf): keep the hand-tuned `conform-nvim` timeouts and
   `require_cwd = false` for sqlfluff.
-- **nvf's `jls` ships a stale maven hash** (maven 3.10.0 in nixpkgs changed the
-  dependency tree). `home/neovim.nix` patches the hash into a copy of nvf's
-  package file, builds its own `jls` and points the nvim-dap adapter at it;
-  `presets.jls.enable = lib.mkForce false` is required. Update the two hashes
-  when maven moves; the patch is a no-op once nvf fixes it upstream.
 - **LaTeX:** `home/latex.nix` holds only the global baseline (`texliveMedium`,
   nvf `languages.tex`, VimTeX, cmp-vimtex, LuaSnip). Project packages
   (`biblatex`, `lipsum`, `biber`, …) go in the project flake
