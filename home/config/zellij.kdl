@@ -1,0 +1,270 @@
+// tmux-style keybinds: prefix Ctrl b, then a key.
+keybinds clear-defaults=true {
+    normal {
+        bind "Ctrl b" {
+            SwitchToMode "tmux"
+        }
+        bind "Ctrl h" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "move_focus"
+                payload "left"
+                move_mod "ctrl"
+            }
+        }
+        bind "Ctrl j" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "move_focus"
+                payload "down"
+                move_mod "ctrl"
+            }
+        }
+        bind "Ctrl k" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "move_focus"
+                payload "up"
+                move_mod "ctrl"
+            }
+        }
+        bind "Ctrl l" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "move_focus"
+                payload "right"
+                move_mod "ctrl"
+            }
+        }
+    }
+    tmux {
+        bind "Ctrl b" {
+            Write 2
+            SwitchToMode "normal"
+        }
+        bind "Esc" "Enter" {
+            SwitchToMode "normal"
+        }
+        bind "c" {
+            NewTab
+            SwitchToMode "normal"
+        }
+        bind "n" {
+            GoToNextTab
+            SwitchToMode "normal"
+        }
+        bind "p" {
+            GoToPreviousTab
+            SwitchToMode "normal"
+        }
+        bind "1" {
+            GoToTab 1
+            SwitchToMode "normal"
+        }
+        bind "2" {
+            GoToTab 2
+            SwitchToMode "normal"
+        }
+        bind "3" {
+            GoToTab 3
+            SwitchToMode "normal"
+        }
+        bind "4" {
+            GoToTab 4
+            SwitchToMode "normal"
+        }
+        bind "5" {
+            GoToTab 5
+            SwitchToMode "normal"
+        }
+        bind "6" {
+            GoToTab 6
+            SwitchToMode "normal"
+        }
+        bind "7" {
+            GoToTab 7
+            SwitchToMode "normal"
+        }
+        bind "8" {
+            GoToTab 8
+            SwitchToMode "normal"
+        }
+        bind "9" {
+            GoToTab 9
+            SwitchToMode "normal"
+        }
+        bind "," {
+            SwitchToMode "renametab"
+            TabNameInput 0
+        }
+        bind "&" {
+            CloseTab
+            SwitchToMode "normal"
+        }
+        bind "%" {
+            NewPane "right"
+            SwitchToMode "normal"
+        }
+        bind "\"" {
+            NewPane "down"
+            SwitchToMode "normal"
+        }
+        bind "h" "Left" {
+            MoveFocus "left"
+            SwitchToMode "normal"
+        }
+        bind "j" "Down" {
+            MoveFocus "down"
+            SwitchToMode "normal"
+        }
+        bind "k" "Up" {
+            MoveFocus "up"
+            SwitchToMode "normal"
+        }
+        bind "Right" {
+            MoveFocus "right"
+            SwitchToMode "normal"
+        }
+        bind "o" {
+            FocusNextPane
+            SwitchToMode "normal"
+        }
+        // zellij has no "last pane": ; cycles backwards
+        bind ";" {
+            FocusPreviousPane
+            SwitchToMode "normal"
+        }
+        bind "l" {
+            ToggleTab
+            SwitchToMode "normal"
+        }
+        bind "!" {
+            BreakPane
+            SwitchToMode "normal"
+        }
+        bind "Ctrl Left" {
+            Resize "Increase left"
+        }
+        bind "Ctrl Down" {
+            Resize "Increase down"
+        }
+        bind "Ctrl Up" {
+            Resize "Increase up"
+        }
+        bind "Ctrl Right" {
+            Resize "Increase right"
+        }
+        bind "Alt Left" {
+            Resize "Decrease left"
+        }
+        bind "Alt Down" {
+            Resize "Decrease down"
+        }
+        bind "Alt Up" {
+            Resize "Decrease up"
+        }
+        bind "Alt Right" {
+            Resize "Decrease right"
+        }
+        bind "PageUp" {
+            SwitchToMode "scroll"
+            PageScrollUp
+        }
+        bind "z" {
+            ToggleFocusFullscreen
+            SwitchToMode "normal"
+        }
+        bind "x" {
+            CloseFocus
+            SwitchToMode "normal"
+        }
+        bind "{" {
+            MovePane "left"
+            SwitchToMode "normal"
+        }
+        bind "}" {
+            MovePane "right"
+            SwitchToMode "normal"
+        }
+        bind "w" "s" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "normal"
+        }
+        bind "d" {
+            Detach
+        }
+        bind "[" {
+            SwitchToMode "scroll"
+        }
+    }
+    renametab {
+        bind "Enter" {
+            SwitchToMode "normal"
+        }
+        bind "Esc" {
+            UndoRenameTab
+            SwitchToMode "normal"
+        }
+    }
+    scroll {
+        bind "/" "?" {
+            SwitchToMode "entersearch"
+            SearchInput 0
+        }
+        bind "n" {
+            Search "down"
+        }
+        bind "N" {
+            Search "up"
+        }
+        bind "g" {
+            ScrollToTop
+        }
+        bind "G" {
+            ScrollToBottom
+        }
+        bind "Esc" "q" "Enter" {
+            SwitchToMode "normal"
+        }
+        bind "j" "Down" {
+            ScrollDown
+        }
+        bind "k" "Up" {
+            ScrollUp
+        }
+        bind "Ctrl f" "PageDown" {
+            PageScrollDown
+        }
+        bind "Ctrl b" "PageUp" {
+            PageScrollUp
+        }
+        bind "d" {
+            HalfPageScrollDown
+        }
+        bind "u" {
+            HalfPageScrollUp
+        }
+    }
+    entersearch {
+        bind "Enter" {
+            SwitchToMode "search"
+        }
+        bind "Esc" {
+            SwitchToMode "scroll"
+        }
+    }
+    search {
+        bind "n" {
+            Search "down"
+        }
+        bind "N" {
+            Search "up"
+        }
+        bind "/" "?" {
+            SwitchToMode "entersearch"
+            SearchInput 0
+        }
+        bind "Esc" "q" {
+            SwitchToMode "scroll"
+        }
+    }
+}

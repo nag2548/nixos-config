@@ -28,9 +28,9 @@ in
     defaultEditor = true;
 
     settings.vim = {
-      startPlugins = [
-        pkgs.vimPlugins.vim-tmux-navigator
-      ];
+      # Ctrl+hjkl focus and Alt+hjkl resize across nvim splits and zellij panes
+      # (pairs with vim-zellij-navigator in home/config/zellij.kdl)
+      utility.smart-splits.enable = true;
       viAlias = true;
       vimAlias = true;
       searchCase = "smart";
@@ -112,30 +112,6 @@ in
           mode = "v";
           action = ":m '>+1<CR>gv=gv";
           desc = "Move selection down";
-        }
-        {
-          key = "<C-h>";
-          mode = "n";
-          silent = true;
-          action = ":TmuxNavigateLeft<CR>";
-        }
-        {
-          key = "<C-j>";
-          mode = "n";
-          silent = true;
-          action = ":TmuxNavigateDown<CR>";
-        }
-        {
-          key = "<C-k>";
-          mode = "n";
-          silent = true;
-          action = ":TmuxNavigateUp<CR>";
-        }
-        {
-          key = "<C-l>";
-          mode = "n";
-          silent = true;
-          action = ":TmuxNavigateRight<CR>";
         }
         {
           key = "<leader>ff";
