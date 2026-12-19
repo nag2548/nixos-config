@@ -1,5 +1,15 @@
 // nvim left 65% (top 78%, terminal below), agent right 35%; lazygit tab.
 layout {
+    // A custom layout replaces the default one, so bars must be declared.
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="tab-bar"
+        }
+        children
+        pane size=1 borderless=true {
+            plugin location="status-bar"
+        }
+    }
     tab name="dev" focus=true {
         pane split_direction="vertical" {
             pane size="65%" split_direction="horizontal" {
