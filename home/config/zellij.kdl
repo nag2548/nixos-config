@@ -1,5 +1,6 @@
-// tmux-style keybinds: prefix Ctrl b, then a key.
-keybinds clear-defaults=true {
+// tmux-style keybinds layered over zellij defaults: prefix Ctrl b, then a key.
+// Ctrl h/j/k/l is taken by the nvim navigator, so move mode lives on Ctrl b m.
+keybinds {
     normal {
         bind "Ctrl b" {
             SwitchToMode "tmux"
@@ -194,6 +195,9 @@ keybinds clear-defaults=true {
         }
         bind "[" {
             SwitchToMode "scroll"
+        }
+        bind "m" {
+            SwitchToMode "move"
         }
     }
     renametab {
