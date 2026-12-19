@@ -1,12 +1,10 @@
 // tmux-style keybinds layered over zellij defaults: prefix Ctrl b, then a key.
 // Ctrl h/j/k/l is taken by the nvim navigator, so move mode lives on Ctrl b m.
-
 // Preload the navigator so the first keypress is not a cold wasm start and
 // its permission prompt (accept once) is not hidden behind MessagePlugin.
 load_plugins {
     "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm"
 }
-
 keybinds {
     // Drop default mode switches that shadow nvim Ctrl-o/n/p/t/s (pane/tab/resize on Ctrl b P/T/R).
     unbind "Ctrl p" "Ctrl n" "Ctrl o" "Ctrl t" "Ctrl s"
