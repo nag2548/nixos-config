@@ -17,7 +17,16 @@
     settings.vim = {
       # Ctrl+hjkl focus and Alt+hjkl resize across nvim splits and zellij panes
       # (pairs with vim-zellij-navigator in home/config/zellij.kdl)
-      utility.smart-splits.enable = true;
+      utility.smart-splits = {
+        enable = true;
+        # Skip multiplexer autodetect (extra process spawns per keypress) and
+        # keep per-move work minimal.
+        setupOpts = {
+          multiplexer_integration = "zellij";
+          log_level = "error";
+          zellij_move_focus_or_tab = false;
+        };
+      };
       viAlias = true;
       vimAlias = true;
       searchCase = "smart";

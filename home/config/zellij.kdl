@@ -1,10 +1,16 @@
 // tmux-style keybinds layered over zellij defaults: prefix Ctrl b, then a key.
 // Ctrl h/j/k/l is taken by the nvim navigator, so move mode lives on Ctrl b m.
+
+// Preload the navigator so the first keypress is not a cold wasm start and
+// its permission prompt (accept once) is not hidden behind MessagePlugin.
+load_plugins {
+    "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm"
+}
+
 keybinds {
+    // Drop default mode switches that shadow nvim Ctrl-o/n/p/t/s (pane/tab/resize on Ctrl b P/T/R).
+    unbind "Ctrl p" "Ctrl n" "Ctrl o" "Ctrl t" "Ctrl s"
     normal {
-        bind "Ctrl b" {
-            SwitchToMode "tmux"
-        }
         bind "Ctrl h" {
             MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
                 name "move_focus"
@@ -31,6 +37,34 @@ keybinds {
                 name "move_focus"
                 payload "right"
                 move_mod "ctrl"
+            }
+        }
+        bind "Alt h" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "resize"
+                payload "left"
+                resize_mod "alt"
+            }
+        }
+        bind "Alt j" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "resize"
+                payload "down"
+                resize_mod "alt"
+            }
+        }
+        bind "Alt k" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "resize"
+                payload "up"
+                resize_mod "alt"
+            }
+        }
+        bind "Alt l" {
+            MessagePlugin "file:~/.config/zellij/plugins/vim-zellij-navigator.wasm" {
+                name "resize"
+                payload "right"
+                resize_mod "alt"
             }
         }
     }
@@ -198,6 +232,15 @@ keybinds {
         }
         bind "m" {
             SwitchToMode "move"
+        }
+        bind "P" {
+            SwitchToMode "pane"
+        }
+        bind "T" {
+            SwitchToMode "tab"
+        }
+        bind "R" {
+            SwitchToMode "resize"
         }
     }
     renametab {
