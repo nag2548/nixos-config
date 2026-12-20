@@ -13,7 +13,7 @@ layout {
     tab name="dev" focus=true {
         pane split_direction="vertical" {
             pane size="65%" split_direction="horizontal" {
-                pane size="78%" command="vi" focus=true
+                pane size="78%" command="nvim" focus=true
                 pane
             }
             pane size="35%" command="claude"

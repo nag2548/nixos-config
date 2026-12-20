@@ -22,7 +22,9 @@
 
       shellAliases = {
         rebuild = "nh os switch";
-        td = "zellij -s \"$(basename \"$PWD\")\" -n .zellij.kdl";
+        # Strip a leading dot: zellij skips hidden socket files, so
+        # `zellij action` (smart-splits nav) cannot find a `.schnee` session.
+        td = "zellij -s \"\${\${PWD:t}#.}\" -n .zellij.kdl";
       };
 
       history = {

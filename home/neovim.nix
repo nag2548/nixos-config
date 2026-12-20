@@ -16,17 +16,28 @@
 
     settings.vim = {
       # Ctrl+hjkl focus and Alt+hjkl resize across nvim splits and zellij panes
-      # (pairs with vim-zellij-navigator in home/config/zellij.kdl)
+      # (pairs with vim-zellij-navigator in home/config/zellij.kdl).
+      # smart-splits 3.x ships no multiplexer support: the zellij backend is a
+      # separate plugin, and the backend must be named explicitly.
       utility.smart-splits = {
         enable = true;
-        # Skip multiplexer autodetect (extra process spawns per keypress) and
-        # keep per-move work minimal.
         setupOpts = {
-          multiplexer_integration = "zellij";
-          log_level = "error";
-          zellij_move_focus_or_tab = false;
+          mux.backend = "smart-splits-backend-zellij-lua";
+          log.level = "error";
         };
       };
+      startPlugins = [
+        (pkgs.vimUtils.buildVimPlugin {
+          pname = "smart-splits-backend-zellij-lua";
+          version = "0-unstable-2026-10-07";
+          src = pkgs.fetchFromGitHub {
+            owner = "smart-splits-nvim";
+            repo = "backend-zellij-lua";
+            rev = "4e3e588795efb95548dd2ebeaf385a7823821ceb";
+            hash = "sha256-QAKX3jHYd2xHjhs8uf44OB04Q+Gl+wXVZOqS09IcRSk=";
+          };
+        })
+      ];
       viAlias = true;
       vimAlias = true;
       searchCase = "smart";
