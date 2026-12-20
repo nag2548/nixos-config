@@ -185,12 +185,6 @@ keybinds {
             SwitchToMode "resize"
         }
     }
-    renametab {
-        bind "Esc" {
-            UndoRenameTab
-            SwitchToMode "normal"
-        }
-    }
     scroll {
         bind "/" "?" {
             SwitchToMode "entersearch"
@@ -213,15 +207,18 @@ keybinds {
         }
     }
     search {
-        bind "N" {
-            Search "up"
-        }
         bind "/" "?" {
             SwitchToMode "entersearch"
             SearchInput 0
         }
-        bind "Esc" "q" {
-            SwitchToMode "scroll"
+        bind "g" {
+            ScrollToTop
+        }
+        bind "G" {
+            ScrollToBottom
+        }
+        bind "q" {
+            SwitchToMode "normal"
         }
     }
 }
