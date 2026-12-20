@@ -1,4 +1,5 @@
 // tmux-style keybinds layered over zellij defaults: prefix Ctrl b, then a key.
+// Only binds that differ from the built-in preset (zellij setup --dump-keybinds default).
 // Ctrl h/j/k/l is taken by the nvim navigator, so move mode lives on Ctrl b m.
 // Preload the navigator so the first keypress is not a cold wasm start and
 // its permission prompt (accept once) is not hidden behind MessagePlugin.
@@ -67,25 +68,6 @@ keybinds {
         }
     }
     tmux {
-        bind "Ctrl b" {
-            Write 2
-            SwitchToMode "normal"
-        }
-        bind "Esc" "Enter" {
-            SwitchToMode "normal"
-        }
-        bind "c" {
-            NewTab
-            SwitchToMode "normal"
-        }
-        bind "n" {
-            GoToNextTab
-            SwitchToMode "normal"
-        }
-        bind "p" {
-            GoToPreviousTab
-            SwitchToMode "normal"
-        }
         bind "1" {
             GoToTab 1
             SwitchToMode "normal"
@@ -128,30 +110,6 @@ keybinds {
         }
         bind "&" {
             CloseTab
-            SwitchToMode "normal"
-        }
-        bind "%" {
-            NewPane "right"
-            SwitchToMode "normal"
-        }
-        bind "\"" {
-            NewPane "down"
-            SwitchToMode "normal"
-        }
-        bind "h" "Left" {
-            MoveFocus "left"
-            SwitchToMode "normal"
-        }
-        bind "j" "Down" {
-            MoveFocus "down"
-            SwitchToMode "normal"
-        }
-        bind "k" "Up" {
-            MoveFocus "up"
-            SwitchToMode "normal"
-        }
-        bind "Right" {
-            MoveFocus "right"
             SwitchToMode "normal"
         }
         bind "o" {
@@ -199,14 +157,6 @@ keybinds {
             SwitchToMode "scroll"
             PageScrollUp
         }
-        bind "z" {
-            ToggleFocusFullscreen
-            SwitchToMode "normal"
-        }
-        bind "x" {
-            CloseFocus
-            SwitchToMode "normal"
-        }
         bind "{" {
             MovePane "left"
             SwitchToMode "normal"
@@ -222,12 +172,6 @@ keybinds {
             }
             SwitchToMode "normal"
         }
-        bind "d" {
-            Detach
-        }
-        bind "[" {
-            SwitchToMode "scroll"
-        }
         bind "m" {
             SwitchToMode "move"
         }
@@ -242,9 +186,6 @@ keybinds {
         }
     }
     renametab {
-        bind "Enter" {
-            SwitchToMode "normal"
-        }
         bind "Esc" {
             UndoRenameTab
             SwitchToMode "normal"
@@ -267,40 +208,11 @@ keybinds {
         bind "G" {
             ScrollToBottom
         }
-        bind "Esc" "q" "Enter" {
+        bind "q" {
             SwitchToMode "normal"
-        }
-        bind "j" "Down" {
-            ScrollDown
-        }
-        bind "k" "Up" {
-            ScrollUp
-        }
-        bind "Ctrl f" "PageDown" {
-            PageScrollDown
-        }
-        bind "Ctrl b" "PageUp" {
-            PageScrollUp
-        }
-        bind "d" {
-            HalfPageScrollDown
-        }
-        bind "u" {
-            HalfPageScrollUp
-        }
-    }
-    entersearch {
-        bind "Enter" {
-            SwitchToMode "search"
-        }
-        bind "Esc" {
-            SwitchToMode "scroll"
         }
     }
     search {
-        bind "n" {
-            Search "down"
-        }
         bind "N" {
             Search "up"
         }
