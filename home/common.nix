@@ -61,6 +61,7 @@
     gimp
     element-desktop
     slack
+    gnote
   ];
 
   programs = {
