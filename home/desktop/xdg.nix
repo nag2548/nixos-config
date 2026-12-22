@@ -13,6 +13,9 @@
         niri = {
           "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
         };
+        hyprland = {
+          "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+        };
       };
     };
     mimeApps = {

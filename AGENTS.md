@@ -3,9 +3,9 @@
 NixOS flake (flakes + home-manager + sops-nix) for three machines:
 
 - **tenebrae**, **galanthus** — umbriel (Wayland compositor) + noctalia shell +
-  noctalia-greeter. The niri session modules and home bundle stay around: switch
-  back by changing the `session` argument in `flake.nix`
-  (`mkHost "niri" ./hosts/tenebrae`).
+  noctalia-greeter. The niri and hyprland session modules and home bundles stay
+  around: switch by changing the `session` argument in `flake.nix`
+  (`mkHost "niri" ./hosts/tenebrae`, or `"hyprland"`).
 - **caligo** — KDE Plasma 6 + SDDM `breeze`.
 
 No CI, no tests. `nixfmt` is the house formatter.
@@ -118,6 +118,21 @@ clients.
   `flake.lock` and re-lock, or set `inputs.umbriel.inputs.nixpkgs.url` to the
   tarball the branch's lock names. The daemon reads substituters from
   `/etc/nix/nix.conf`, rewritten on the next switch.
+
+### Hyprland
+
+- Hyprland 0.57 is Lua-first. `home/config/hyprland.lua` is the hand-written
+  config, injected via `extraConfig` in `home/desktop/hyprland.nix` (HM's
+  attrset generator cannot emit `hl.bind`/`hl.monitor`/`hl.on`). A plain
+  `hyprland.conf` only triggers a welcome screen that generates a competing
+  `~/.config/hypr/hyprland.lua`; delete that file or HM refuses to link.
+- Validate with `Hyprland --verify-config` and `XDG_CONFIG_HOME` pointing at a
+  dir holding `hypr/hyprland.lua`. It rejects unknown config keys, rule fields
+  and bad dispatcher args. The API stubs live in
+  `<hyprland>/share/hypr/stubs/hl.meta.lua`.
+- `package`/`portalPackage` are `null` (NixOS `programs.hyprland` owns them) and
+  `xdg.portal.enable` is `mkForce`d back on.
+- Uses gnome-keyring like umbriel (`modules/hyprland-session.nix`).
 
 ### Packages and tools
 
