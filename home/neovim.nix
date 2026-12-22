@@ -281,6 +281,10 @@
             maven-nvim.enable = true;
           };
         };
+        lua = {
+          enable = true;
+          extensions.lazydev.enable = true;
+        };
         markdown = {
           enable = true;
           extensions = {
