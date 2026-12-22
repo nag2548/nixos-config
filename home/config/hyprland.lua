@@ -181,13 +181,31 @@ local function focus_or_workspace(name, rel)
     end
   end
 end
--- Move the column left/right, the window up/down
-local function move_dir(name)
+-- Move the column left/right; move the window up/down within its column and
+-- fall through to the next/previous workspace at the edge.
+local function pos(w)
+  local at = w.at
+  if type(at) == "table" then
+    return tostring(at.x or at[1]) .. "," .. tostring(at.y or at[2])
+  end
+  return tostring(at)
+end
+local function move_dir(name, rel)
   return function()
     if not floating() and (name == "left" or name == "right") then
       hl.dispatch(hl.dsp.layout("swapcol " .. dirs[name]))
-    else
+      return
+    end
+    local w = hl.get_active_window()
+    if w == nil or rel == nil then
       hl.dispatch(hl.dsp.window.move({ direction = name }))
+      return
+    end
+    local before = pos(w)
+    hl.dispatch(hl.dsp.window.move({ direction = name }))
+    local after = hl.get_active_window()
+    if after == nil or pos(after) == before then
+      hl.dispatch(hl.dsp.window.move({ workspace = rel }))
     end
   end
 end
@@ -213,13 +231,13 @@ for key, dir in pairs({
   J = "down",
 }) do
   if dir == "up" then
-    bind(key, focus_or_workspace(dir, "r-1"))
+    bind(key, focus_or_workspace(dir, "e-1"))
   elseif dir == "down" then
-    bind(key, focus_or_workspace(dir, "r+1"))
+    bind(key, focus_or_workspace(dir, "e+1"))
   else
     bind(key, focus_dir(dir))
   end
-  bind("CTRL + " .. key, move_dir(dir))
+  bind("CTRL + " .. key, move_dir(dir, dir == "up" and "r-1" or dir == "down" and "r+1" or nil))
   bind("ALT + " .. key, swap_dir(dir))
   -- Monitors
   bind("SHIFT + " .. key, hl.dsp.focus({ monitor = dir }))
@@ -247,15 +265,15 @@ bind("SHIFT + equal", resize(0, 100, "+0.1"))
 bind("R", hl.dsp.layout("colresize +conf"))
 bind("SHIFT + R", hl.dsp.layout("colresize -conf"))
 
--- Workspaces
+-- Workspaces (e+1/e-1 step through existing workspaces only; Mod+1..9 creates)
 for i = 1, 9 do
   bind(tostring(i), hl.dsp.focus({ workspace = i }))
   bind("CTRL + " .. i, hl.dsp.window.move({ workspace = i }))
 end
-bind("mouse_down", hl.dsp.focus({ workspace = "r+1" }))
-bind("mouse_up", hl.dsp.focus({ workspace = "r-1" }))
-bind("CTRL + mouse_down", hl.dsp.window.move({ workspace = "r+1" }))
-bind("CTRL + mouse_up", hl.dsp.window.move({ workspace = "r-1" }))
+bind("mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+bind("mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+bind("CTRL + mouse_down", hl.dsp.window.move({ workspace = "e+1" }))
+bind("CTRL + mouse_up", hl.dsp.window.move({ workspace = "e-1" }))
 bind("mouse_right", hl.dsp.focus({ direction = "right" }))
 bind("mouse_left", hl.dsp.focus({ direction = "left" }))
 
