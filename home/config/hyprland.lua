@@ -41,6 +41,9 @@ hl.env("XCURSOR_SIZE", "24")
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
+-- Short animations: speed is in 100ms units, lower is faster.
+hl.animation({ leaf = "global", enabled = true, speed = 2, bezier = "default" })
+
 hl.config({
   general = {
     layout = "scrolling",
@@ -62,6 +65,12 @@ hl.config({
     shadow = { enabled = true },
   },
   animations = { enabled = true },
+  scrolling = {
+    -- A lone column otherwise goes fullscreen and cannot be resized.
+    fullscreen_on_one_column = false,
+    column_width = 0.5,
+    explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
+  },
   misc = {
     disable_hyprland_logo = true,
     force_default_wallpaper = 0,
@@ -77,7 +86,7 @@ hl.config({
     kb_variant = "intl",
     kb_options = "caps:escape",
     numlock_by_default = true,
-    follow_mouse = 1,
+    follow_mouse = 0,
     touchpad = { tap_to_click = true },
   },
 })
@@ -92,6 +101,12 @@ local function run(cmd)
   return hl.dsp.exec_cmd(cmd)
 end
 
+-- Keybinds mirror home/desktop/umbriel.nix. Not ported (no Hyprland
+-- equivalent): cheatsheet (Mod+/), overview (Mod+O), shortcuts-inhibit
+-- (Mod+Shift+Escape), window height resize for tiled windows.
+
+-- Launchers
+bind("Return", run("kitty"))
 bind("T", run("vicinae vicinae://launch/applications/kitty"))
 bind("B", run("vicinae vicinae://launch/applications/firefox"))
 bind("E", run("vicinae vicinae://launch/applications/org.gnome.Nautilus"))
@@ -102,22 +117,91 @@ bind("comma", run("noctalia msg settings-toggle"))
 hl.bind("ALT + Tab", run("noctalia msg window-switcher"))
 bind("CTRL + Q", run("noctalia msg session lock"))
 
+-- Session and window state
 bind("Q", hl.dsp.window.close())
+bind("Escape", hl.dsp.exit())
 bind("F", hl.dsp.window.fullscreen({ mode = "maximized" }))
+-- Edge to edge: fullscreen geometry, but the app is not told it is fullscreen.
+bind("M", hl.dsp.window.fullscreen_state({ internal = 2, client = 0 }))
 bind("SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 bind("G", hl.dsp.window.float({ action = "toggle" }))
+bind("SHIFT + G", hl.dsp.window.cycle_next({ floating = true }))
 bind("P", hl.dsp.window.pin())
-bind("Escape", hl.dsp.exit())
+bind("F1", hl.dsp.window.cycle_next())
 
 -- Minimize: park the window on a special workspace and toggle it back.
 bind("W", hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
 bind("SHIFT + W", hl.dsp.workspace.toggle_special("minimized"))
 
+-- Screenshots
 hl.bind("Print", run("noctalia msg screenshot-fullscreen"))
 bind("Print", run("noctalia msg screenshot-region"))
 bind("SHIFT + Print", run("noctalia msg screenshot-annotate"))
+local shots = "--annotate --directory '~/Pictures/Screenshots'"
+bind("0", hl.dsp.submap("screencapture"))
+hl.define_submap("screencapture", "reset", function()
+  hl.bind("1", run("noctalia msg screenshot-region " .. shots))
+  hl.bind("2", run("noctalia msg screenshot-window " .. shots))
+  hl.bind("3", run("noctalia msg screenshot-fullscreen " .. shots))
+  hl.bind("4", run("noctalia msg screenshot-region --no-annotate --copy-to-clipboard --no-save-to-file"))
+  hl.bind("Escape", hl.dsp.submap("reset"))
+end)
 
--- Focus
+-- The scrolling layout ignores the generic directional dispatchers for tiled
+-- windows, so route those through its layout messages and keep the generic
+-- ones for floating windows.
+local function floating()
+  local w = hl.get_active_window()
+  return w ~= nil and w.floating
+end
+local dirs = { left = "l", right = "r", up = "u", down = "d" }
+
+-- Focus left/right
+local function focus_dir(name)
+  return function()
+    if floating() then
+      hl.dispatch(hl.dsp.focus({ direction = name }))
+    else
+      hl.dispatch(hl.dsp.layout("focus " .. dirs[name]))
+    end
+  end
+end
+-- Focus up/down, falling through to the next/previous workspace at the edge
+local function focus_or_workspace(name, rel)
+  return function()
+    if floating() then
+      hl.dispatch(hl.dsp.focus({ direction = name }))
+      return
+    end
+    local before = hl.get_active_window()
+    hl.dispatch(hl.dsp.layout("focus " .. dirs[name]))
+    local after = hl.get_active_window()
+    if before == nil or after == nil or before.address == after.address then
+      hl.dispatch(hl.dsp.focus({ workspace = rel }))
+    end
+  end
+end
+-- Move the column left/right, the window up/down
+local function move_dir(name)
+  return function()
+    if not floating() and (name == "left" or name == "right") then
+      hl.dispatch(hl.dsp.layout("swapcol " .. dirs[name]))
+    else
+      hl.dispatch(hl.dsp.window.move({ direction = name }))
+    end
+  end
+end
+-- Swap with the neighbour
+local function swap_dir(name)
+  return function()
+    if not floating() and (name == "left" or name == "right") then
+      hl.dispatch(hl.dsp.layout("swapcol " .. dirs[name]))
+    else
+      hl.dispatch(hl.dsp.window.swap({ direction = name }))
+    end
+  end
+end
+
 for key, dir in pairs({
   left = "left",
   right = "right",
@@ -128,26 +212,71 @@ for key, dir in pairs({
   K = "up",
   J = "down",
 }) do
-  bind(key, hl.dsp.focus({ direction = dir }))
-  bind("CTRL + " .. key, hl.dsp.window.move({ direction = dir }))
+  if dir == "up" then
+    bind(key, focus_or_workspace(dir, "r-1"))
+  elseif dir == "down" then
+    bind(key, focus_or_workspace(dir, "r+1"))
+  else
+    bind(key, focus_dir(dir))
+  end
+  bind("CTRL + " .. key, move_dir(dir))
+  bind("ALT + " .. key, swap_dir(dir))
+  -- Monitors
   bind("SHIFT + " .. key, hl.dsp.focus({ monitor = dir }))
   bind("SHIFT + CTRL + " .. key, hl.dsp.window.move({ monitor = dir }))
 end
+
+-- Consume the window into / expel it from the neighbouring column
+bind("bracketleft", hl.dsp.window.move({ direction = "left" }))
+bind("bracketright", hl.dsp.window.move({ direction = "right" }))
+
+-- Resize: column width in the scrolling layout, plain resize when floating.
+local function resize(dx, dy, col)
+  return function()
+    if floating() then
+      hl.dispatch(hl.dsp.window.resize({ x = dx, y = dy, relative = true }))
+    else
+      hl.dispatch(hl.dsp.layout("colresize " .. col))
+    end
+  end
+end
+bind("minus", resize(-100, 0, "-0.1"))
+bind("equal", resize(100, 0, "+0.1"))
+bind("SHIFT + minus", resize(0, -100, "-0.1"))
+bind("SHIFT + equal", resize(0, 100, "+0.1"))
+bind("R", hl.dsp.layout("colresize +conf"))
+bind("SHIFT + R", hl.dsp.layout("colresize -conf"))
 
 -- Workspaces
 for i = 1, 9 do
   bind(tostring(i), hl.dsp.focus({ workspace = i }))
   bind("CTRL + " .. i, hl.dsp.window.move({ workspace = i }))
 end
--- Next / previous workspace (same chords as niri)
-for key, rel in pairs({ Page_Down = "r+1", U = "r+1", Page_Up = "r-1", I = "r-1" }) do
-  bind(key, hl.dsp.focus({ workspace = rel }))
-  bind("CTRL + " .. key, hl.dsp.window.move({ workspace = rel }))
-end
 bind("mouse_down", hl.dsp.focus({ workspace = "r+1" }))
 bind("mouse_up", hl.dsp.focus({ workspace = "r-1" }))
 bind("CTRL + mouse_down", hl.dsp.window.move({ workspace = "r+1" }))
 bind("CTRL + mouse_up", hl.dsp.window.move({ workspace = "r-1" }))
+bind("mouse_right", hl.dsp.focus({ direction = "right" }))
+bind("mouse_left", hl.dsp.focus({ direction = "left" }))
+
+-- Scratchpads: a special workspace per pad, spawned on first use.
+local function scratchpad(name, class, cmd)
+  return function()
+    local exists = false
+    for _, w in ipairs(hl.get_windows()) do
+      if w.class == class then
+        exists = true
+      end
+    end
+    if exists then
+      hl.dispatch(hl.dsp.workspace.toggle_special(name))
+    else
+      hl.dispatch(hl.dsp.exec_cmd(cmd))
+    end
+  end
+end
+hl.bind("ALT + SPACE", scratchpad("terminal", "scratchpad-terminal", "kitty --class scratchpad-terminal"))
+hl.bind("ALT + M", scratchpad("music", "sone", "sone"))
 
 -- Mouse move / resize
 bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
@@ -196,6 +325,7 @@ hl.window_rule({
   match = { class = "^(signal|com\\.github\\.dagmoller\\.whatsapp-electron|org\\.telegram\\.desktop)$" },
   float = true,
   size = "monitor_w*0.5 monitor_h*0.8",
+  no_screen_share = true,
 })
 
 hl.window_rule({
@@ -203,6 +333,7 @@ hl.window_rule({
   match = { class = "^com\\.onepassword\\.OnePassword$" },
   float = true,
   size = "monitor_w*0.5 monitor_h*0.6",
+  no_screen_share = true,
 })
 
 hl.window_rule({
@@ -210,6 +341,24 @@ hl.window_rule({
   match = { class = "^org\\.gnome\\.Nautilus$" },
   float = true,
   size = "monitor_w*0.5 monitor_h*0.6",
+})
+
+hl.window_rule({
+  name = "scratchpad-terminal",
+  match = { class = "^scratchpad-terminal$" },
+  workspace = "special:terminal",
+  float = true,
+  size = "monitor_w*0.88 monitor_h*0.88",
+  center = true,
+})
+
+hl.window_rule({
+  name = "scratchpad-music",
+  match = { class = "^sone$" },
+  workspace = "special:music",
+  float = true,
+  size = "monitor_w*0.8 monitor_h*0.8",
+  center = true,
 })
 
 hl.layer_rule({
