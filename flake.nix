@@ -104,7 +104,7 @@
     in
     {
       nixosConfigurations = {
-        tenebrae = mkHost "hyprland" ./hosts/tenebrae;
+        tenebrae = mkHost "umbriel" ./hosts/tenebrae;
         galanthus = mkHost "umbriel" ./hosts/galanthus;
         caligo = mkHost "kde" ./hosts/caligo;
       };
