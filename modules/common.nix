@@ -108,6 +108,15 @@
     power-profiles-daemon.enable = true;
     upower.enable = true;
     gvfs.enable = true;
+    tailscale = {
+      enable = true;
+      useRoutingFeatures = "client";
+      extraSetFlags = [
+        "--operator=${username}"
+        "--accept-routes"
+        "--accept-dns"
+      ];
+    };
   };
 
   catppuccin = {

@@ -132,4 +132,8 @@
     bat.enable = true;
     ripgrep.enable = true;
   };
+
+  services = {
+    tailscale-systray.enable = true;
+  };
 }
