@@ -24,7 +24,8 @@
         rebuild = "nh os switch";
         # Strip a leading dot: zellij skips hidden socket files, so
         # `zellij action` (smart-splits nav) cannot find a `.schnee` session.
-        td = "zellij -s \"\${\${PWD:t}#.}\" -n .zellij.kdl";
+        # Any existing session of that name is deleted first.
+        td = "zellij delete-session -f \"\${\${PWD:t}#.}\" 2>/dev/null; zellij -s \"\${\${PWD:t}#.}\" -n .zellij.kdl";
       };
 
       history = {
