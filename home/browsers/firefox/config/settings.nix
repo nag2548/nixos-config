@@ -45,6 +45,6 @@
   "browser.newtabpage.activity-stream.showSponsored" = false;
   "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
 
-  "browser.ctrlTab.sortByRecentlyUsed" = false;
+  "browser.ctrlTab.sortByRecentlyUsed" = true;
   "browser.translations.neverTranslateLanguages" = "de";
 }
