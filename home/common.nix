@@ -70,6 +70,7 @@
           --replace-fail ${mono}/bin/mono $out/lib/eddie-ui/mono
       '';
     }))
+    kvirc
   ];
 
   programs = {
