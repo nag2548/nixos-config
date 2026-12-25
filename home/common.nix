@@ -8,6 +8,7 @@
     nodejs
     python3
     gitmoji-cli
+    gh
     isd
     lazygit
     lazydocker
@@ -59,9 +60,16 @@
     trezor-suite
     audacity
     gimp
-    element-desktop
-    slack
-    gnote
+    # Eddie's root helper only accepts a client whose executable (/proc/pid/exe)
+    # sits in the helper's own directory. The GUI is a .NET Framework assembly,
+    # so that executable is mono: ship a copy of it next to the helper.
+    (eddie.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        cp -L ${mono}/bin/mono $out/lib/eddie-ui/mono
+        substituteInPlace $out/bin/eddie-ui \
+          --replace-fail ${mono}/bin/mono $out/lib/eddie-ui/mono
+      '';
+    }))
   ];
 
   programs = {
