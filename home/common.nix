@@ -24,7 +24,7 @@
     xdotool
     libnotify
 
-    jetbrains.idea
+    intellij-idea
     (protonmail-bridge-gui.overrideAttrs (old: {
       postFixup = (old.postFixup or "") + ''
         # Proton's autostart (--no-window) writes the raw binary path
