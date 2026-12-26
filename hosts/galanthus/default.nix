@@ -29,6 +29,21 @@
     };
   };
 
+  # hid-parser 0.1.0 pins flit_core <4; drop once nixpkgs fixes it
+  nixpkgs.overlays = [
+    (_: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_: pyPrev: {
+          hid-parser = pyPrev.hid-parser.overridePythonAttrs (_: {
+            postPatch = ''
+              substituteInPlace pyproject.toml --replace-fail ",<4'" "'"
+            '';
+          });
+        })
+      ];
+    })
+  ];
+
   environment.systemPackages = with pkgs; [
     solaar
   ];
