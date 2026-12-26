@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
@@ -141,6 +141,33 @@
     fzf.enable = true;
     bat.enable = true;
     ripgrep.enable = true;
+    halloy =
+      let
+        nickname = "LupusLuna";
+      in
+      {
+        enable = true;
+        settings = {
+          servers = {
+            liberachat = {
+              inherit nickname;
+              channels = [ "#halloy" ];
+              server = "irc.libera.chat";
+              autoconnect = false;
+            };
+            irchighway = {
+              inherit nickname;
+              channels = [ "#ebooks" ];
+              server = "irc.irchighway.net";
+              use_tls = false;
+              autoconnect = false;
+            };
+          };
+          file_transfer = {
+            save_directory = "${config.home.homeDirectory}/Downloads";
+          };
+        };
+      };
   };
 
   services = {
