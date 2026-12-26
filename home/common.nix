@@ -9,7 +9,9 @@
     python3
     gitmoji-cli
     gh
-    isd
+    # nixpkgs' pname "isd" differs from upstream's project name, so the
+    # Python metadata check fails. Drop once nixpkgs fixes the package.
+    (isd.overrideAttrs { dontCheckPythonMetadata = true; })
     lazygit
     lazydocker
     kubectl
@@ -70,7 +72,6 @@
           --replace-fail ${mono}/bin/mono $out/lib/eddie-ui/mono
       '';
     }))
-    kvirc
   ];
 
   programs = {
