@@ -62,12 +62,6 @@
     efi.canTouchEfiVariables = true;
   };
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
-
   time.timeZone = "Europe/Berlin";
 
   i18n = {
@@ -126,6 +120,15 @@
 
   programs = {
     zsh.enable = true;
+
+    nh = {
+      enable = true;
+      clean = {
+        enable = true;
+        dates = "daily";
+        extraArgs = "--keep 3 --keep-since 3d";
+      };
+    };
 
     _1password.enable = true;
     _1password-gui = {
